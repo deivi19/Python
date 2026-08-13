@@ -1,5 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
+from . models import Convocatoria
 def fnRiderMultilinea(request):
     htmlRiderMultilinea = """
 <!DOCTYPE html>
@@ -562,3 +563,24 @@ def fnRiderMultilinea(request):
 
 def fn_coderider(request):
     return render(request, 'main_coderider.html')
+
+def crear_convocatorias(request):
+    convocatorias = [
+        Convocatoria(
+            titulo_capacitacion='Capacitacion en python', duracion='3 meses',
+            tipo='online', detalle='Aprende python.'),
+        Convocatoria(
+            titulo_capacitacion='Capacitacion en Django', duracion='2 meses',
+            tipo='Presencial', detalle='Desarrolla aplicaciones con Django.'),
+        Convocatoria(
+            titulo_capacitacion='Capacitacion en Data Science', 
+            duracion='4 meses',tipo='Online', 
+            detalle='Explora el mundo de analisis de datos y la ciencia de datos.'),
+    ]
+
+    Convocatoria.objects.bulk_create(convocatorias) 
+    return HttpResponse("Convocatorias creadas existosamente")
+
+def listar_convocatorias(request):
+    convocatorias = Convocatoria.objects.all()
+    return render(request, 'convocatorias.html', {'convocatorias': convocatorias})

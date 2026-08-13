@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Convocatorias de Capacitaciones</title>
+    </head>
+    <body>
+        <div class="contenedor">
+            <h1>Convocatorias de Capacitaciones</h1>
+            {% if convocatorias %}
+                {% for convocatoria in convocatorias %}
+                    <div class="tarjeta">
+                        <!-- Corrección del nombre de la variable -->
+                        <h2>{{ convocatoria.titulo_capacitacion }}</h2>
+                        <div class="info">
+                            <p><strong>Tipo:</strong> {{ convocatoria.tipo }}</p>
+                            <p><strong>Duracion:</strong> {{ convocatoria.duracion }}</p>
+                        </div>
+                        <div class="acciones">
+                            <a href="{% url 'detalle_convocatoria' convocatoria.id %}" class="btn">
+                                Ver detalle
+                            </a>
+                            <!-- Corrección de <from> a <form> -->
+                            <form action="{% url 'eliminar_convocatoria' convocatoria.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-eliminar">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}   
+                <div class="mensaje">
+                    <p>No existe convocatoria registrada</p>
+                </div>
+            {% endif %}
+        </div>
+    </body>
+</html>
